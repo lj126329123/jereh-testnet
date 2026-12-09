@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jereh · 石油装备 · 测试版 · Oil &amp; Gas Equipment (Testnet)</title>
+<meta name="description" content="Jereh — 精选石油天然气装备：压裂设备、固井与完井设备、连续油管设备、配件与维保服务。性能可靠、服务到位，欢迎预约咨询。">
+<meta property="og:title" content="Jereh · 石油装备">
+<meta property="og:description" content="精选石油天然气装备，从压裂设备到固井与连续油管，性能可靠、服务到位。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231e3a5f'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='bold' fill='%23f59e0b' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif; color: #1f2937; line-height: 1.6; background: #f8fafc; }
+header { background: #1e3a5f; color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+header .brand { font-size: 20px; font-weight: 700; }
+header nav a { color: #fcd34d; text-decoration: none; margin-left: 18px; font-size: 15px; }
+header nav a:hover { color: #fff; text-decoration: underline; }
+.hero { background: linear-gradient(135deg, #1e3a5f, #172c49 60%, #0f1f33); color: #fff; text-align: center; padding: 56px 20px 48px; }
+.hero h1 { font-size: 30px; margin-bottom: 10px; }
+.hero p.en { color: #fcd34d; font-size: 16px; margin-bottom: 14px; }
+.hero p { max-width: 640px; margin: 0 auto; color: #e2e8f0; }
+.hero .tag { display: inline-block; margin-top: 18px; background: rgba(245,158,11,.18); border: 1px solid rgba(245,158,11,.5); border-radius: 999px; padding: 6px 16px; font-size: 14px; }
+section { max-width: 960px; margin: 0 auto; padding: 40px 20px; }
+section h2 { font-size: 24px; margin-bottom: 4px; }
+section h2 + p.en { color: #64748b; margin-bottom: 22px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; }
+.card .ico { font-size: 30px; }
+.card h3 { font-size: 18px; margin: 8px 0 2px; }
+.card h3 + p.en { color: #64748b; font-size: 14px; margin-bottom: 8px; }
+.card .price { margin-top: 10px; color: #b45309; font-weight: 700; }
+.about { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 28px; }
+.stats { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 18px; }
+.stats div b { display: block; font-size: 26px; color: #1e3a5f; }
+.stats div span { color: #64748b; font-size: 14px; }
+form { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 28px; }
+form label { display: block; margin-bottom: 14px; font-size: 15px; }
+form input, form select, form textarea { width: 100%; margin-top: 6px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; font-family: inherit; }
+form button { background: #1e3a5f; color: #fff; border: none; border-radius: 8px; padding: 12px 28px; font-size: 16px; cursor: pointer; }
+form button:hover { background: #172c49; }
+.demo-note { margin-top: 14px; font-size: 13px; color: #64748b; }
+#form-msg { margin-top: 12px; color: #1e3a5f; font-weight: 600; display: none; }
+footer { text-align: center; color: #64748b; font-size: 14px; padding: 28px 20px 36px; }
+footer a { color: #1e3a5f; text-decoration: none; margin: 0 8px; }
+footer a:hover { text-decoration: underline; }
+#piLoginBtn { background: #7c3aed; color: #fff; border: none; border-radius: 999px; padding: 8px 18px; font-size: 15px; font-weight: 700; cursor: pointer; margin-left: 18px; }
+#piLoginBtn:hover { background: #6d28d9; }
+#piLoginBtn:disabled { opacity: .65; cursor: default; }
+.pi-note { text-align: center; color: #64748b; font-size: 14px; padding: 16px 20px 0; }
+#pi-welcome { display: none; text-align: center; color: #0e7490; font-weight: 700; padding: 16px 20px 0; }
+</style>
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand">Jereh · 石油装备</div>
+  <nav><a href="#products">产品精选</a><a href="#about">关于我们</a><a href="#contact">预约咨询</a></nav>
+</header>
+
+<section id="piPanel" style="max-width:960px;margin:18px auto;padding:18px 20px;background:#fffbeb;border:1.5px solid #1e3a5f;border-radius:14px;">
+  <div style="font-size:17px;font-weight:700;color:#1e3a5f;margin-bottom:6px;">帮忙测试一下 · 先锋测试区 <span style="font-size:13px;color:#b45309;">（测试网版 · Testnet）</span></div>
+  <p style="margin:6px 0 12px;color:#444;line-height:1.6;">请用 Pi Browser 打开本页，点下面的按钮用 Pi 账号登录一次。登录后页面会显示你的编号（uid），<b>请把这一页截图发给 Jereh 店主</b>，谢谢帮忙！</p>
+  <button type="button" id="piLoginBtn" style="background:#1e3a5f;color:#fff;border:none;border-radius:10px;padding:12px 22px;font-size:16px;cursor:pointer;">π Pi 登录 · Sign in with Pi</button>
+  <p id="piLoginStatus" style="margin:10px 0 0;color:#666;"></p>
+  <div id="piUidBox" style="display:none;margin-top:12px;background:#fff;border:1px dashed #1e3a5f;border-radius:10px;padding:12px 14px;">
+    <div>用户名：<b id="piUidName"></b></div>
+    <div style="margin-top:4px;">我的编号 uid：<b id="piUidValue" style="font-family:monospace;word-break:break-all;"></b></div>
+    <div style="margin-top:6px;color:#b3001b;">📸 请截图这一页发给 Jereh 店主</div>
+  </div>
+</section>
+
+<div class="hero">
+  <h1>让油气装备更可靠、更高效</h1>
+  <p class="en">Making oil &amp; gas equipment more reliable and efficient.</p>
+  <p>Jereh · Oil &amp; gas equipment &amp; services</p>
+  <p>精选石油天然气装备，从压裂设备到固井与连续油管，性能可靠、服务到位。欢迎预约咨询，了解设备参数与服务方案。</p>
+  <span class="tag">本期主推 · 压裂设备系列</span>
+</div>
+
+<section id="products">
+  <h2>产品精选</h2>
+  <p class="en">Featured Picks</p>
+  <div class="grid">
+    <div class="card">
+      <div class="ico">🔧</div>
+      <h3>压裂设备</h3>
+      <p class="en">Fracturing Equipment</p>
+      <p>压裂车组与配套设备，动力强劲、作业稳定，适用于各类油气田开发。</p>
+      <p class="price">¥ 5xx–9xx万 参考价</p>
+    </div>
+    <div class="card">
+      <div class="ico">🛢️</div>
+      <h3>固井与完井设备</h3>
+      <p class="en">Cementing &amp; Completion</p>
+      <p>固井车、混浆与完井工具，保障井筒完整与作业安全。</p>
+      <p class="price">¥ 3xx–8xx万 参考价</p>
+    </div>
+    <div class="card">
+      <div class="ico">🔄</div>
+      <h3>连续油管设备</h3>
+      <p class="en">Coiled Tubing Equipment</p>
+      <p>连续油管作业车与配套工具，灵活高效，适用修井与增产作业。</p>
+      <p class="price">¥ 2xx–6xx万 参考价</p>
+    </div>
+    <div class="card">
+      <div class="ico">⚙️</div>
+      <h3>配件与维保服务</h3>
+      <p class="en">Parts &amp; Maintenance</p>
+      <p>原厂配件、检修与维保服务，响应及时，保障设备持续运转。</p>
+      <p class="price">¥ 1x–5x万 参考价</p>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <h2>关于我们</h2>
+  <p class="en">About Us</p>
+  <div class="about">
+    <h3>一支专注油气装备的服务团队</h3>
+    <p>我们专注石油天然气装备，设备齐全、服务到位，从选型到维保全程跟进。所有设备支持现场考察与方案咨询。</p>
+    <p class="en">A team dedicated to oil &amp; gas equipment — complete range, dependable service, from selection to maintenance. On-site inspection and solution consultation available.</p>
+    <div class="stats">
+      <div><b>100+</b><span>在售机型 · Models available</span></div>
+      <div><b>4</b><span>主力品类 · Core lines</span></div>
+      <div><b>100%</b><span>支持现场考察 · On-site inspection</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>预约咨询</h2>
+  <p class="en">Request a Consultation</p>
+  <form id="demo-form">
+    <label>姓名 Name
+      <input type="text" name="name" placeholder="您的姓名" required>
+    </label>
+    <label>电话 Phone
+      <input type="tel" name="phone" placeholder="联系电话" required>
+    </label>
+    <label>设备类别 Equipment line
+      <select name="category">
+        <option>压裂设备</option>
+        <option>固井与完井设备</option>
+        <option>连续油管设备</option>
+        <option>配件与维保服务</option>
+        <option>其他</option>
+      </select>
+    </label>
+    <label>需求简述 Requirements
+      <textarea name="message" rows="3" placeholder="请简单描述您的需求，例如设备型号、作业场景等"></textarea>
+    </label>
+    <button type="submit">提交咨询（演示）</button>
+    <p class="demo-note">本表单为前端演示：填写内容仅保留在您的浏览器中，不会发送、保存，也不会生成预约或订单。如需咨询，请通过仓库 Issues 联系我们。</p>
+    <p id="form-msg">演示表单已收到（仅保存在您的浏览器中，未发送）。感谢您的关注！</p>
+  </form>
+</section>
+
+<footer>
+  <p>© 2026 Jereh · 本站为产品展示页，价格为参考价，不构成正式报价。</p>
+  <p><a href="privacy.html">Privacy Policy 隐私政策</a> · <a href="terms.html">Terms of Service 服务条款</a></p>
+  <p>联系我们：<a href="https://github.com/lj126329123/jereh-mainnet/issues">GitHub Issues</a></p>
+</footer>
+
+<script>
+document.getElementById('demo-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  document.getElementById('form-msg').style.display = 'block';
+  this.reset();
+});
+</script>
+<script>
+/* Pi SDK (Testnet): username-only auth; after login the page shows the user's uid
+   so testers can screenshot it back to the developer for the A2U test payments.
+   sandbox:true = Testnet. SDK only works inside Pi Browser. */
+(function(){
+  var piBtn = document.getElementById('piLoginBtn');
+  var piStatus = document.getElementById('piLoginStatus');
+  var uidBox = document.getElementById('piUidBox');
+  if (!piBtn) return;
+  function piSetStatus(msg){ if (piStatus) piStatus.textContent = msg; }
+  function onIncompletePaymentFound(payment){ console.log('Incomplete payment found:', payment && payment.identifier); }
+  if (window.Pi) {
+    try { Pi.init({ version: '2.0', sandbox: true }); }
+    catch (e) { console.error('Pi.init failed', e); }
+  } else {
+    piSetStatus('在 Pi Browser 里打开本页，可用 Pi 账号一键登录。');
+  }
+  piBtn.addEventListener('click', function(){
+    if (!window.Pi) { piSetStatus('请用 Pi Browser 打开本页，再点 Pi 登录。'); return; }
+    piBtn.disabled = true;
+    piSetStatus('正在打开 Pi 登录…');
+    Pi.authenticate(['username'], onIncompletePaymentFound).then(function(auth){
+      var name = auth && auth.user && auth.user.username ? auth.user.username : '';
+      var uid = auth && auth.user && auth.user.uid ? auth.user.uid : '';
+      piBtn.textContent = name ? ('\u2713 @' + name) : '\u2713 已登录';
+      piSetStatus(name ? ('欢迎，@' + name + '！登录成功。') : '登录成功。');
+      if (uid) {
+        document.getElementById('piUidName').textContent = '@' + name;
+        document.getElementById('piUidValue').textContent = uid;
+        uidBox.style.display = 'block';
+      }
+      try { sessionStorage.setItem('piUsername', name); sessionStorage.setItem('piUid', uid); } catch (e) {}
+    }).catch(function(err){
+      piBtn.disabled = false;
+      piSetStatus('登录未完成：' + (err && err.message ? err.message : '请重试，或确认已在 Pi Browser 中登录 Pi 账号。'));
+    });
+  });
+})();
+</script>
+</body>
+</html>
